@@ -95,7 +95,7 @@ export function GymSelector({ isOpen, onClose, onSelect, currentGym }: GymSelect
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 bg-black/20 z-40"
+        className="fixed inset-0 bg-black/20 z-[60]"
       />
 
       {/* 主界面 */}
@@ -104,7 +104,7 @@ export function GymSelector({ isOpen, onClose, onSelect, currentGym }: GymSelect
         animate={{ y: 0 }}
         exit={{ y: '-100%' }}
         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-        className="fixed inset-0 z-50 flex flex-col bg-white max-w-md mx-auto"
+        className="fixed inset-0 z-[70] flex flex-col bg-white max-w-md mx-auto"
       >
         {/* 顶部导航栏 - 固定 */}
         <div className="pt-safe-top bg-white border-b border-gray-100 relative z-10">

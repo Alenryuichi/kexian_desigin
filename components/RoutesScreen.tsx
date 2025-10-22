@@ -1,10 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { RouteCard } from './RouteCard';
 import { RouteDetail } from './RouteDetail';
-import { GymSelector } from './GymSelector';
-import { CameraScreen } from './CameraScreen';
 
 interface Route {
   id: string;
@@ -22,14 +18,16 @@ interface DayRecord {
 
 interface RoutesScreenProps {
   onDetailViewChange?: (showBottomNav: boolean) => void;
+  selectedGym?: string;
+  onGymClick?: () => void;
+  onSelectGym?: (gymName: string) => void;
 }
 
-export function RoutesScreen({ onDetailViewChange }: RoutesScreenProps) {
+export function RoutesScreen({
+  onDetailViewChange,
+  onSelectGym
+}: RoutesScreenProps) {
   const [selectedDay, setSelectedDay] = useState<DayRecord | null>(null);
-  const [isCameraActive, setIsCameraActive] = useState(false);
-  const [showGymSelector, setShowGymSelector] = useState(false);
-  const [selectedGym, setSelectedGym] = useState('趣野攀岩');
-  const [showCamera, setShowCamera] = useState(false);
 
   // 模拟数据
   const mockData: DayRecord[] = [
@@ -100,29 +98,8 @@ export function RoutesScreen({ onDetailViewChange }: RoutesScreenProps) {
     },
   ];
 
-  const handleCameraClick = () => {
-    setIsCameraActive(true);
-    setTimeout(() => {
-      setIsCameraActive(false);
-      setShowCamera(true);
-      onDetailViewChange?.(false); // 隐藏底部导航栏
-    }, 300);
-  };
-
-  const handleCameraClose = () => {
-    setShowCamera(false);
-    onDetailViewChange?.(true); // 显示底部导航栏
-  };
-
-  const handleCapture = () => {
-    // 拍照逻辑
-    alert('照片已拍摄！');
-    setShowCamera(false);
-    onDetailViewChange?.(true); // 显示底部导航栏
-  };
-
   const handleSelectGym = (gymName: string) => {
-    setSelectedGym(gymName);
+    onSelectGym?.(gymName);
   };
 
   const handleDayClick = (day: DayRecord) => {
@@ -147,112 +124,16 @@ export function RoutesScreen({ onDetailViewChange }: RoutesScreenProps) {
   }
 
   return (
-    <>
-      {/* 相机界面 - 从下到上滑入 */}
-      <AnimatePresence>
-        {showCamera && (
-          <CameraScreen onClose={handleCameraClose} onCapture={handleCapture} />
-        )}
-      </AnimatePresence>
-      <div 
+    <div
         className="h-full flex flex-col bg-[#f5f5f7]"
         style={{
           backgroundImage: 'radial-gradient(circle, #d1d1d6 1px, transparent 1px)',
           backgroundSize: '20px 20px',
         }}
       >
-        {/* 顶部工具栏 - 固定 */}
-        <div 
-          className="pt-safe-top"
-          style={{
-            backgroundImage: 'radial-gradient(circle, #d1d1d6 1px, transparent 1px)',
-            backgroundSize: '20px 20px',
-          }}
-        >
-          <div className="h-14 flex items-center justify-between px-4">
-            <button 
-              onClick={() => setShowGymSelector(true)}
-              className="flex items-center gap-1 text-gray-800 transition-opacity active:opacity-60 text-[32px]"
-            >
-              <span className="text-sm">{selectedGym}</span>
-              <ChevronDown className="w-4 h-4" />
-            </button>
-            <div className="w-10" />
-          </div>
-        </div>
-
       {/* 可滚动内容区 */}
       <div className="flex-1 overflow-y-auto">
         <div className="px-6 pb-24">
-          {/* 日期和欢迎语 */}
-          <div className="text-center mt-2 mb-8">
-            <div className="text-gray-500 mb-2">10/22</div>
-            <h1 className="text-3xl mb-3">开磕！</h1>
-            <p className="text-gray-600 text-lg">拍下今天的第一条线路</p>
-          </div>
-
-          {/* 拍摄按钮 - Instagram 风格 */}
-          <div className="flex justify-center mb-16">
-            <motion.button
-              onClick={handleCameraClick}
-              className="relative w-28 h-28 flex items-center justify-center"
-              whileTap={{ scale: 0.95 }}
-              animate={{
-                scale: isCameraActive ? 0.95 : [1, 1.015, 1],
-              }}
-              transition={{
-                duration: isCameraActive ? 0.2 : 3,
-                repeat: isCameraActive ? 0 : Infinity,
-                ease: 'easeInOut',
-              }}
-            >
-              {/* 外环 - 细边框 */}
-              <div 
-                className="absolute inset-0 rounded-full"
-                style={{
-                  border: '2px solid rgba(65, 105, 225, 0.15)',
-                  boxShadow: '0 0 0 1px rgba(65, 105, 225, 0.05)',
-                }}
-              />
-              
-              {/* 内环 - 柔和的皇家蓝快门带光晕 */}
-              <motion.div 
-                className="w-20 h-20 bg-white rounded-full flex items-center justify-center relative"
-                style={{
-                  boxShadow: `
-                    0 0 0 2px rgba(65, 105, 225, 0.2),
-                    0 0 15px rgba(65, 105, 225, 0.15),
-                    0 0 30px rgba(65, 105, 225, 0.1),
-                    0 0 45px rgba(65, 105, 225, 0.05),
-                    0 2px 8px rgba(0, 0, 0, 0.08)
-                  `,
-                }}
-                animate={{
-                  boxShadow: isCameraActive 
-                    ? `
-                      0 0 0 4px rgba(65, 105, 225, 0.3),
-                      0 0 20px rgba(65, 105, 225, 0.2),
-                      0 0 40px rgba(65, 105, 225, 0.15),
-                      0 0 60px rgba(65, 105, 225, 0.08),
-                      0 2px 8px rgba(0, 0, 0, 0.12)
-                    `
-                    : `
-                      0 0 0 2px rgba(65, 105, 225, 0.2),
-                      0 0 15px rgba(65, 105, 225, 0.15),
-                      0 0 30px rgba(65, 105, 225, 0.1),
-                      0 0 45px rgba(65, 105, 225, 0.05),
-                      0 2px 8px rgba(0, 0, 0, 0.08)
-                    `
-                }}
-                transition={{
-                  duration: 0.3,
-                }}
-              >
-                {/* 中心圆 */}
-                <div className="w-16 h-16 bg-white rounded-full" />
-              </motion.div>
-            </motion.button>
-          </div>
 
           {/* 历史记录区域 */}
           <div className="space-y-6 px-[0px] py-[5px] p-[0px] m-[0px]">
@@ -315,18 +196,5 @@ export function RoutesScreen({ onDetailViewChange }: RoutesScreenProps) {
         </div>
       </div>
     </div>
-
-      {/* 岩馆选择界面 */}
-      <AnimatePresence>
-        {showGymSelector && (
-          <GymSelector
-            isOpen={showGymSelector}
-            onClose={() => setShowGymSelector(false)}
-            onSelect={handleSelectGym}
-            currentGym={selectedGym}
-          />
-        )}
-      </AnimatePresence>
-    </>
   );
 }

@@ -1,12 +1,14 @@
-import { X, Image } from 'lucide-react';
+import { X, Image, ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface CameraScreenProps {
   onClose: () => void;
   onCapture: () => void;
+  selectedGym?: string;
+  onGymClick?: () => void;
 }
 
-export function CameraScreen({ onClose, onCapture }: CameraScreenProps) {
+export function CameraScreen({ onClose, onCapture, selectedGym = '趣野攀岩', onGymClick }: CameraScreenProps) {
   const today = new Date();
   const month = today.getMonth() + 1;
   const day = today.getDate();
@@ -24,10 +26,35 @@ export function CameraScreen({ onClose, onCapture }: CameraScreenProps) {
         mass: 0.8
       }}
     >
-      {/* 顶部日期 */}
+      {/* 顶部工具栏 */}
       <div className="pt-safe-top px-6 py-6">
-        <div className="text-white text-lg">
-          {month}月 {day}
+        <div className="flex items-center justify-between">
+          {/* 左侧日期 */}
+          <div className="text-white text-lg">
+            {month}月 {day}
+          </div>
+
+          {/* 中间岩馆选择按钮 */}
+          <button
+            onClick={() => {
+              console.log('岩馆按钮被点击了！');
+              console.log('onGymClick 是否存在:', !!onGymClick);
+              if (onGymClick) {
+                console.log('准备调用 onGymClick');
+                onGymClick();
+                console.log('onGymClick 调用完成');
+              } else {
+                console.log('onGymClick 不存在！');
+              }
+            }}
+            className="flex items-center gap-1.5 text-white transition-opacity active:opacity-60"
+          >
+            <span className="text-base font-medium">{selectedGym}</span>
+            <ChevronDown className="w-5 h-5" />
+          </button>
+
+          {/* 右侧占位 */}
+          <div className="w-16" />
         </div>
       </div>
 

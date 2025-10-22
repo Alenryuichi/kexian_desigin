@@ -552,7 +552,7 @@ export function RouteDetail({ allDays, initialDate, onBack }: RouteDetailProps) 
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed inset-x-4 top-1/2 -translate-y-1/2 max-w-sm mx-auto bg-white rounded-3xl shadow-2xl z-50 overflow-hidden"
+              className="fixed inset-x-4 top-16 max-w-sm mx-auto bg-white rounded-3xl shadow-2xl z-50 overflow-hidden"
               style={{
                 maxHeight: '80vh',
               }}
@@ -584,15 +584,14 @@ export function RouteDetail({ allDays, initialDate, onBack }: RouteDetailProps) 
                   </h3>
                 </div>
 
-                {/* 难度选择 - iOS 风格横向拨轮 */}
-                <div className="space-y-3">
-                  <label 
-                    className="block text-center text-sm text-gray-600"
-                    style={{ fontFamily: "'Architects Daughter', cursive" }}
+                {/* 难度选择 - 高级简洁风格 */}
+                <div className="space-y-4">
+                  <label
+                    className="block text-center text-sm font-medium text-gray-600"
                   >
                     选择难度
                   </label>
-                  <div 
+                  <div
                     ref={difficultyScrollRef}
                     onScroll={handleDifficultyScroll}
                     className="relative overflow-x-auto scrollbar-hide"
@@ -601,38 +600,44 @@ export function RouteDetail({ allDays, initialDate, onBack }: RouteDetailProps) 
                       WebkitOverflowScrolling: 'touch',
                     }}
                   >
-                    <div 
-                      className="flex gap-2 px-[calc(50%-40px)]"
+                    {/* 中心高亮区域背景 */}
+                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-3xl bg-gray-50 pointer-events-none z-0" />
+
+                    <div
+                      className="flex gap-3 px-[calc(50%-48px)] py-2"
                       style={{ minWidth: 'fit-content' }}
                     >
                       {difficultyLevels.map((level, index) => (
                         <div
                           key={level}
-                          className="flex-shrink-0 w-20 h-20 flex items-center justify-center rounded-2xl transition-all duration-200"
+                          className="flex-shrink-0 w-24 h-24 flex items-center justify-center transition-all duration-300 ease-out"
                           style={{
                             scrollSnapAlign: 'center',
-                            transform: centerDifficultyIndex === index ? 'scale(1.1)' : 'scale(0.85)',
-                            opacity: centerDifficultyIndex === index ? 1 : 0.4,
+                            transform: centerDifficultyIndex === index ? 'scale(1)' : 'scale(0.75)',
+                            opacity: centerDifficultyIndex === index ? 1 : 0.3,
                           }}
                         >
-                          <div 
-                            className={`w-full h-full rounded-2xl flex items-center justify-center transition-all ${getDifficultyColor(level)}`}
+                          <div
+                            className={`w-full h-full rounded-3xl flex items-center justify-center transition-all duration-300 ${getDifficultyColor(level)}`}
                             style={{
-                              boxShadow: centerDifficultyIndex === index 
-                                ? '0 4px 20px rgba(0, 0, 0, 0.15)' 
-                                : '0 2px 8px rgba(0, 0, 0, 0.1)',
+                              boxShadow: centerDifficultyIndex === index
+                                ? '0 8px 32px rgba(0, 0, 0, 0.12)'
+                                : 'none',
                             }}
                           >
-                            <span className="text-white text-lg uppercase">{level}</span>
+                            <span
+                              className="text-white font-semibold uppercase tracking-wide"
+                              style={{
+                                fontSize: centerDifficultyIndex === index ? '1.25rem' : '1.125rem',
+                                transition: 'font-size 0.3s ease-out'
+                              }}
+                            >
+                              {level}
+                            </span>
                           </div>
                         </div>
                       ))}
                     </div>
-                  </div>
-                  
-                  {/* 中心指示器 */}
-                  <div className="flex justify-center">
-                    <div className="w-2 h-2 rounded-full bg-blue-500" />
                   </div>
                 </div>
 
